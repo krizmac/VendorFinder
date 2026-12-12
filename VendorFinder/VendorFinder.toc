@@ -1,0 +1,15 @@
+## Interface: 30300
+## Title: VendorFinder
+## Notes: Search vendors by name, service or sold item, and see them on the zone map.
+## Version: 1.0.0
+## Author: VendorFinder contributors
+## SavedVariables: VendorFinderDB
+## X-Category: Utility
+
+Data\Zones.lua
+Data\MapFiles.lua
+Data\Items.lua
+Data\Vendors.lua
+Core.lua
+Map.lua
+UI.lua

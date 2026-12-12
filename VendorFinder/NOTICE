@@ -1,0 +1,86 @@
+VendorFinder — third-party data and attribution
+================================================
+
+VendorFinder bundles data compiled from the projects below. The addon code and
+those compiled data files are distributed under the GNU General Public License
+version 3 (see LICENSE), because the largest data source, Questie, is GPLv3.
+
+1. Questie-335
+-------------
+Source: https://github.com/Aldori15/Questie (branch 335), addon version 9.8.8-335
+License: GNU General Public License v3.0
+Used for:
+  - NPC -> zone assignments and 0-100 spawn coordinates
+    (Database/Wotlk/wotlkNpcDB.lua)
+  - NPC names, sub-names, faction and vendor flags
+  - Zone IDs and the sub-zone-to-parent-zone folding rules
+  - Item names and the item -> vendor reverse index
+    (Database/Wotlk/wotlkItemDB.lua)
+
+The generated files Data/Zones.lua, Data/Vendors.lua and Data/Items.lua are
+derived from Questie's database and inherit its GPLv3 terms. No Questie source
+code is loaded at runtime; only the compiled tables are shipped.
+
+2. AzerothCore
+--------------
+Source: https://github.com/azerothcore/azerothcore-wotlk
+License: GNU General Public License v2.0
+Used for:
+  - npc_vendor stock lists (which NPC entry sells which item entry)
+  - item_template names, quality, class, subclass, item level, required level
+  - creature_template vendor/repair/inn/bank/auction/stable/flight/trainer
+    flags, and creature spawn coordinates as a fallback for NPCs that Questie
+    does not place.
+
+3. EonsDBC (3.3.5a.12340 DBC CSVs)
+----------------------------------
+Source: https://github.com/DreamCoreRev/EonsDBC
+License: none stated in the repository; the files are extracted game data.
+Used for:
+  - WorldMapArea.dbc map bounds, folder names, continent IDs and map IDs
+  - AreaTable.dbc area IDs and parent-area relationships
+Only numeric IDs, folder names and coordinate bounds are copied; no DBC file
+is redistributed.
+
+4. Astrolabe
+------------
+Source: Astrolabe by Esamynn (James Carrothers), bundled with TomTom and
+Gatherer.
+License: GNU Lesser General Public License (LGPL)
+Used for:
+  - the calibrated WorldMapArea bounds for Dalaran, whose DBC row is rotated
+    (left 1052.51, right 222.5, top 6066.65, bottom 5513.31)
+No Astrolabe code is included.
+
+5. Zone map art
+---------------
+Source: the user-supplied `wowclassic_illus_maps` pack ("WoW Classic Maps" >
+"Explored zones"), provided for this project.
+License: none stated in the pack. The art is derivative of Blizzard's World of
+Warcraft map art; treat it as fan-made derivative artwork.
+Used for:
+  - 45 Classic-era zone maps bundled as BLP2/DXT1 textures under Maps/ and
+    listed in Data/MapFiles.lua.
+Stormwind and Eastern Plaguelands use the client tiles instead because the
+pack's art for them is drawn from a different map revision and would misplace
+pins. Outland and Northrend also use the client tiles because the pack does not
+cover them. tools/build_maps.py validates alignment against the client's
+world-map art during development but the addon does not read the game files at
+runtime.
+
+6. Blizzard Entertainment
+-------------------------
+World of Warcraft, The Burning Crusade and Wrath of the Lich King are
+trademarks of Blizzard Entertainment. For zones without supplied art the addon
+loads zone map tiles at runtime from the player's own game client
+(Interface\WorldMap\<Folder>\1..12). Item, NPC and zone names originate from the
+game and from the databases above.
+
+7. Optional dependency
+----------------------
+TomTom (https://www.curseforge.com/wow/addons/tomtom), GPLv3, is used only if
+it is installed; VendorFinder calls TomTom:AddZWaypoint when the player asks
+for a waypoint.
+
+The mockup in mockup/ is an original HTML/CSS/SVG design preview. It contains
+no Blizzard art.
